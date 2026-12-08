@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shaik Jainab | Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f7fc;
+            color: #29243b;
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+
+        header {
+            background: #211a35;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #c9a7ff;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #c9a7ff;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            color: white;
+            border: none;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* Home */
+
+        .hero {
+            min-height: 85vh;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(120deg, #eee7ff, #f9f5ff);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .tag {
+            color: #8054c7;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 15px 0;
+            color: #261d40;
+        }
+
+        .hero h1 span {
+            color: #8054c7;
+        }
+
+        .hero h2 {
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #625b70;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #8054c7;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #6037a5;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #8054c7;
+            border: 2px solid #8054c7;
+        }
+
+        .btn-outline:hover {
+            color: white;
+        }
+
+        /* Common Sections */
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #33244e;
+            margin-bottom: 35px;
+        }
+
+        /* About */
+
+        .about {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            font-size: 17px;
+            color: #625b70;
+        }
+
+        /* Education */
+
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .education-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(40, 20, 70, 0.07);
+            border-left: 5px solid #8054c7;
+            transition: 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .education-card h3 {
+            color: #6742a7;
+            margin-bottom: 12px;
+        }
+
+        /* Skills */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(40, 20, 70, 0.07);
+            font-weight: bold;
+            color: #6742a7;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background: #eee7ff;
+        }
+
+        /* Projects */
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(40, 20, 70, 0.07);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            color: #6742a7;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #625b70;
+            margin-bottom: 12px;
+        }
+
+        .project-card a {
+            color: #8054c7;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .project-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Internship */
+
+        .internship {
+            background: #eee7ff;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .internship h3 {
+            color: #6742a7;
+            margin-bottom: 12px;
+        }
+
+        /* Contact */
+
+        .contact {
+            text-align: center;
+            background: #eee7ff;
+        }
+
+        .contact p {
+            margin: 15px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .contact a {
+            color: #6742a7;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #211a35;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 700px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: #211a35;
+                padding: 20px 8%;
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero {
+                min-height: 70vh;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+
+        <div class="logo">Jainab.</div>
+
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#internship">Internship</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Home Section -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+            <h1>Hello, I'm <span>Shaik Jainab</span></h1>
+
+            <h2>Aspiring Software Developer</h2>
+
+            <p>
+                I am a Computer Science and Engineering student
+                passionate about programming, technology and
+                learning new skills.
+
+                I enjoy solving problems and developing useful projects.
+            </p>
+
+            <a href="#projects" class="btn">
+                View My Projects
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Contact Me
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about">
+
+            <p>
+                Hello! I'm Shaik Jainab, a final-year B.Tech student
+                pursuing Computer Science and Engineering (CSE)
+                at KLM College of Engineering for Women, Kadapa.
+
+                I am interested in Python programming, Artificial
+                Intelligence, Machine Learning and Web Development.
+
+                I have practical experience through academic and
+                internship projects.
+
+                I have good communication skills, enjoy learning
+                new technologies and solve problems systematically.
+
+                My goal is to improve my technical skills,
+                grow professionally and build a successful career
+                in the IT industry.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Education Section -->
+
+    <section id="education">
+
+        <h2 class="section-title">My Education</h2>
+
+        <div class="education-container">
+
+            <div class="education-card">
+
+                <h3>SSC (10th Class)</h3>
+
+                <p><strong>School:</strong>
+                Z.P. High School, Parnapalli</p>
+
+                <p><strong>Board:</strong>
+                Board of Secondary Education, Andhra Pradesh</p>
+
+                <p><strong>Year:</strong> 2021</p>
+
+                <p><strong>GPA:</strong> 8.5</p>
+
+            </div>
+
+
+            <div class="education-card">
+
+                <h3>Intermediate (12th)</h3>
+
+                <p><strong>College:</strong>
+                Akshara Junior College for Girls</p>
+
+                <p><strong>Board:</strong>
+                Board of Intermediate Education, Andhra Pradesh</p>
+
+                <p><strong>Duration:</strong> 2021 - 2023</p>
+
+                <p><strong>Percentage:</strong> 76%</p>
+
+            </div>
+
+
+            <div class="education-card">
+
+                <h3>Bachelor of Technology</h3>
+
+                <p><strong>College:</strong>
+                KLM College of Engineering for Women, Kadapa</p>
+
+                <p><strong>Branch:</strong>
+                Computer Science and Engineering (CSE)</p>
+
+                <p><strong>Year:</strong> Final Year</p>
+
+                <p><strong>Percentage:</strong> 80.73%</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Skills Section -->
+
+    <section id="skills">
+
+        <h2 class="section-title">My Technical Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">Python</div>
+
+            <div class="skill-card">HTML</div>
+
+            <div class="skill-card">CSS</div>
+
+            <div class="skill-card">JavaScript Basics</div>
+
+            <div class="skill-card">Flask</div>
+
+            <div class="skill-card">Machine Learning</div>
+
+            <div class="skill-card">NumPy</div>
+
+            <div class="skill-card">Pandas</div>
+
+            <div class="skill-card">Scikit-learn</div>
+
+            <div class="skill-card">Problem Solving</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Projects Section -->
+
+    <section id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="projects-container">
+
+
+            <!-- Project 1 -->
+
+            <div class="project-card">
+
+                <h3>Smart Lender</h3>
+
+                <p>
+                    Smart Lender is a Loan Approval Prediction System
+                    developed using Python, Flask and Machine Learning.
+
+                    It predicts loan approval based on applicant
+                    information and financial details.
+                </p>
+
+                <p>
+                    <strong>Technologies:</strong>
+                    Python, Flask, Pandas, Scikit-learn
+                </p>
+
+                <a href="https://github.com/shaikjainab743-cyber/Smart-Lender"
+                   target="_blank" rel="noopener">
+                    View Project →
+                </a>
+
+            </div>
+
+
+            <!-- Project 2 -->
+
+            <div class="project-card">
+
+                <h3>Snovasys Event Booking System</h3>
+
+                <p>
+                    A web-based event booking application that
+                    allows users to register and book available
+                    event seats.
+
+                    It includes duplicate booking prevention
+                    and database integration.
+                </p>
+
+                <p>
+                    <strong>Technologies:</strong>
+                    Python, Flask, PostgreSQL, HTML, CSS
+                </p>
+
+                <a href="https://github.com/shaikjainab743-cyber/Snovasys-event-booking"
+                   target="_blank" rel="noopener">
+                    View Project →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Internship Section -->
+
+    <section id="internship">
+
+        <h2 class="section-title">Internship Experience</h2>
+
+        <div class="internship">
+
+            <h3>SmartBridge - AI & ML Internship</h3>
+
+            <p>
+                Completed an AI and Machine Learning internship
+                through SmartBridge.
+
+                Worked on Smart Lender - Loan Approval Prediction
+                System.
+
+                Gained practical knowledge of Python, data
+                preprocessing, machine learning algorithms
+                and project development.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <p>
+            I am interested in learning new technologies
+            and exploring career opportunities.
+        </p>
+
+        <p>
+            <strong>Personal Email:</strong>
+
+            <a href="mailto:shaikjainab743@gmail.com">
+                shaikjainab743@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>College Email:</strong>
+
+            <a href="mailto:233h1a05a0@klmcew.ac.in">
+                233h1a05a0@klmcew.ac.in
+            </a>
+        </p>
+
+        <p>
+            <strong>GitHub:</strong>
+
+            <a href="https://github.com/shaikjainab743-cyber"
+               target="_blank" rel="noopener">
+                Visit My GitHub Profile
+            </a>
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            Shaik Jainab | All Rights Reserved
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Mobile navigation menu
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navbar = document.getElementById("navbar");
+
+        menuBtn.addEventListener("click", function() {
+
+            navbar.classList.toggle("show");
+
+            const isOpen = navbar.classList.contains("show");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+
+        // Close menu after clicking navigation links
+
+        document.querySelectorAll("#navbar a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navbar.classList.remove("show");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                menuBtn.textContent = "☰";
+
+            });
+
+        });
+
+
+        // Automatically display current year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
